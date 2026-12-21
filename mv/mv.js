@@ -540,6 +540,7 @@ function frame(t) {
   if (look.vignette) { const g = cached('vig' + look.vignette, W, H, (c) => { const gr = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(0,0,0,${look.vignette})`); c.fillStyle = gr; c.fillRect(0, 0, W, H); }); o.drawImage(g, 0, 0); }
   if (look.grain) { const g = cached('grain', 512, 512, (c) => { const d = c.createImageData(512, 512), r = rng(7); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } c.putImageData(d, 0, 0); });
     o.save(); o.globalAlpha = look.grain; o.globalCompositeOperation = 'overlay'; const fr = Math.floor(t * 30), ox = hash(fr) * 512, oy = hash(fr, 3) * 512; o.translate(-ox, -oy); o.fillStyle = o.createPattern(g, 'repeat'); o.fillRect(0, 0, W + 512, H + 512); o.restore(); }
+  if (SCENE.film) { o.save(); SCENE.film(o, M); o.restore(); }
   if (DEBUG) debugOverlay(o, t, cur);
 }
 function debugOverlay(o, t, cur) {

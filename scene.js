@@ -1801,6 +1801,89 @@ MV.scene({
     cam.zoom *= 1 + 0.0035 * (0.5 + 0.5 * Math.sin(M.t * 1.35));
   },
 
+  film(ctx, M) {
+    // 黑白老胶片：全局去色 + 银盐暖调 + 逐帧曝光闪烁 + 轻微片门抖动 + 粗颗粒 + 划痕/灰尘/暗角
+    const t = M.t, SC = M.SC;
+    const T = M.layer('filmTmp'), tc = T.getContext('2d');
+    tc.setTransform(1, 0, 0, 1, 0, 0);
+    tc.globalAlpha = 1; tc.globalCompositeOperation = 'source-over'; tc.filter = 'none';
+    tc.drawImage(ctx.canvas, 0, 0);
+    const PW = T.width, PH = T.height, fr = Math.floor(t * 24);
+    // 曝光闪烁 + 片门抖动
+    const flick = 1 + 0.05 * M.noise(t * 17, 3.1) + 0.03 * (M.hash(fr, 11) - 0.5);
+    const dx = M.noise(t * 9.7, 1.7) * 2.0, dy = M.noise(t * 11.3, 5.3) * 1.5;
+    const rot = M.noise(t * 6.1, 8.2) * 0.0016;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    const z = 1.025;
+    ctx.translate(PW / 2 + dx * SC, PH / 2 + dy * SC);
+    ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-PW / 2, -PH / 2);
+    ctx.filter = `grayscale(1) contrast(1.16) brightness(${(0.94 * flick).toFixed(3)}) sepia(0.06)`;
+    ctx.drawImage(T, 0, 0);
+    ctx.filter = 'none';
+    // 银盐相纸的微暖色
+    ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.24;
+    ctx.fillStyle = '#e2c08d'; ctx.fillRect(-20, -20, PW + 40, PH + 40);
+    ctx.restore();
+    // 粗颗粒
+    const grain = M.cached('filmGrain', 512, 512, (c) => {
+      const d = c.createImageData(512, 512), r = M.rng(19);
+      for (let i = 0; i < d.data.length; i += 4) { const v = 70 + r() * 185; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+      c.putImageData(d, 0, 0);
+    });
+    ctx.save();
+    ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.17;
+    const gx = Math.floor(M.hash(fr, 5) * 512), gy = Math.floor(M.hash(fr, 6) * 512);
+    ctx.translate(-gx, -gy);
+    ctx.fillStyle = ctx.createPattern(grain, 'repeat');
+    ctx.fillRect(0, 0, W + 512, H + 512);
+    ctx.restore();
+    // 纵向划痕
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 2; i++) {
+      const seed = Math.floor(t * 1.7 + i * 37.3);
+      if (M.hash(seed, 91) <= 0.28) continue;
+      const x = (M.hash(seed, 17) * 0.94 + 0.03) * W + Math.sin(t * 2.1 + i * 2) * 4 + (M.hash(fr, 31 + i) - 0.5) * 3;
+      const a = 0.08 + M.hash(fr, 41 + i) * 0.16;
+      const y0 = M.hash(seed, 29) * H * 0.5, y1 = Math.min(H + 20, y0 + H * (0.45 + M.hash(seed, 33) * 0.6));
+      ctx.strokeStyle = `rgba(245,238,220,${a.toFixed(3)})`;
+      ctx.lineWidth = 1 + M.hash(seed, 23) * 1.5;
+      ctx.beginPath(); ctx.moveTo(x, y0);
+      ctx.bezierCurveTo(x + (M.hash(fr, 7) - .5) * 5, lerp(y0, y1, .33), x + (M.hash(fr, 8) - .5) * 5, lerp(y0, y1, .66), x, y1);
+      ctx.stroke();
+      ctx.strokeStyle = `rgba(12,10,8,${(a * 0.5).toFixed(3)})`; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(x + 2.5, y0); ctx.lineTo(x + 2.5, y1); ctx.stroke();
+    }
+    // 灰尘颗粒
+    for (let i = 0; i < 18; i++) {
+      const h1 = M.hash(fr * 131 + i, 7);
+      if (h1 < 0.45) continue;
+      const x = M.hash(fr * 131 + i, 13) * W, y = M.hash(fr * 131 + i, 19) * H;
+      const r0 = 0.8 + M.hash(fr * 131 + i, 23) * 3.2;
+      const a = 0.18 + M.hash(fr * 131 + i, 29) * 0.4;
+      const dark = M.hash(fr * 131 + i, 31) > 0.35;
+      ctx.fillStyle = dark ? `rgba(15,13,10,${a.toFixed(3)})` : `rgba(248,242,224,${Math.min(1, a * 0.9).toFixed(3)})`;
+      ctx.beginPath(); ctx.ellipse(x, y, r0, r0 * (0.5 + M.hash(fr * 131 + i, 37) * 0.8), M.hash(fr * 131 + i, 41) * TAU, 0, TAU); ctx.fill();
+    }
+    // 偶发毛絮
+    const hf = Math.floor(t * 12);
+    if (M.hash(hf, 71) > 0.86) {
+      const x = M.hash(hf, 73) * W, y = M.hash(hf, 79) * H;
+      ctx.strokeStyle = 'rgba(15,13,10,.34)'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x + (M.hash(hf, 83) - .5) * 140, y + (M.hash(hf, 89) - .5) * 90, x + (M.hash(hf, 97) - .5) * 160, y + (M.hash(hf, 101) - .5) * 120, x + (M.hash(hf, 103) - .5) * 100, y + (M.hash(hf, 107) - .5) * 80);
+      ctx.stroke();
+    }
+    ctx.restore();
+    // 老镜头重暗角与片门黑边
+    const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.26, W / 2, H / 2, H * 1.02);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(0.66, 'rgba(0,0,0,.10)'); vg.addColorStop(1, 'rgba(0,0,0,.64)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 26; ctx.strokeRect(0, 0, W, H);
+  },
+
   overlay(ctx, M) {
     const t = M.t, dur = M.dur || 36.024;
     // 片尾淡出
