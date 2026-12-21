@@ -571,13 +571,14 @@ async function loadAll() {
   window.DUR = S.dur; window.FPS_HINT = 60;
   window.render = (t) => { frame(t); window.__mvlog = LOG; return LOG; };
   window.MV_INFO = () => ({ dur: S.dur, shots: SHOTS.map(s => ({ id: s.id, scene: s.scene, t0: s.t0, t1: s.t1, in: s.in })), moments: MOMENTS.map(m => ({ name: m.name, t: m.t, big: !!m.big, fx: m.fx.map(f => f.fx) })) });
+  const ld = document.getElementById('loading'); if (ld) ld.remove();
   window.READY = true;
   if (!RENDER) player();
 }
 function player() {
   document.body.style.cssText = 'margin:0;background:#111;color:#ddd;font:14px sans-serif;overflow:hidden';
   MAIN.style.cssText = 'display:block;position:absolute;left:50%;top:calc(50% - 22px);transform:translate(-50%,-50%);width:min(100vw,calc((100vh - 44px)*16/9));height:auto;aspect-ratio:16/9;background:#000';
-  const au = new Audio('audio.wav'); au.preload = 'auto';
+  const au = new Audio('audio.mp3'); au.preload = 'auto';
   const bar = document.createElement('div'); bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:44px;background:#1b1b1f;display:flex;align-items:center;gap:12px;padding:0 12px;user-select:none';
   bar.innerHTML = '<button id=pp style="width:70px">播放</button><div id=tl style="flex:1;height:18px;background:#333;position:relative;cursor:pointer"><div id=ph style="position:absolute;top:0;bottom:0;width:2px;background:#ffd34d"></div></div><span id=tm style="width:300px;font-family:monospace"></span>';
   document.body.appendChild(bar);

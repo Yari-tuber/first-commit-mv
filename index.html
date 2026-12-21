@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <title>第一次提交 · MV</title>
 <link rel="icon" href="data:,">
-<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1220;color:#f7efe0;font:500 20px sans-serif;letter-spacing:.12em;z-index:9}#loading i{display:inline-block;width:1.4em;height:1.4em;margin-right:.7em;border:2px solid rgba(255,209,102,.3);border-top-color:#ffd166;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>
 </head>
 <body>
 <canvas id="c" width="1920" height="1080"></canvas>
+<div id="loading"><i></i>正在加载 MV…</div>
 <script src="mv/mv.js"></script>
 <script src="scene.js"></script>
 </body>
