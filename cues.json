@@ -1,0 +1,172 @@
+{
+  "title": "第一次提交",
+  "concept": "一个深夜写代码的人，把改了又改的第一版推上云端、把网址发给朋友，又给未来的自己留了一条随时能回到今天的版本。",
+  "credit": "Music / Lyrics：用户提供　MV：mv-director（代码绘制）",
+  "story": "主角是一个深夜还坐在书桌前的独立开发者，穿深色连帽卫衣、戴圆框眼镜。整首歌发生在同一个小房间和它窗外的夜色里：咖啡早就凉了，屏幕上的代码一行行亮着，改了一版又一版，终于做出像样的页面；他按下回车，把它推上云端，地址栏里出现 first-submit.page，他把链接发给另一个窗口里的朋友；就算明天改坏了，版本记录也能让他回到今天这一版。情绪从安静的疲惫，到犹豫紧张，到推上云端时彻底放开，再到担心，最后落回暖金色的安心。",
+  "board": [
+    {
+      "line": 1,
+      "says": "桌上的那杯咖啡放得太久，已经凉透了。",
+      "see": "深夜书桌：深蓝纸片房间，右边显示器透出冷光，左边咖啡杯不再冒热气；唱到「凉」时切到杯口特写，蓝色冷圈从杯沿扩开，最后一缕蒸汽冻成小冰晶落下。",
+      "keys": ["桌上的咖啡", "凉"]
+    },
+    {
+      "line": 2,
+      "says": "屏幕上写的一行行代码还亮着。",
+      "see": "显示器占满画面中上部，一个戴圆框眼镜、穿连帽卫衣的剪影坐在左边敲键盘；代码行随着唱词一行行亮起，唱到「亮」时切到近景，整屏绿光把眼镜映亮。",
+      "keys": ["屏幕", "亮"]
+    },
+    {
+      "line": 3,
+      "says": "一遍遍地修改，最后保存了一个版本。",
+      "see": "编辑器里一行高亮的代码随着「改了又改」变宽变窄、红绿 diff 来回滚；唱到「存了一版」时切到特写，一张写着「v1 · 今天」的奶油色纸片卡片啪地落到画面中央。",
+      "keys": ["改了又改", "存了一版"]
+    },
+    {
+      "line": 4,
+      "says": "这一次，做出来的东西终于像样了。",
+      "see": "先是浏览器里歪歪扭扭的草稿线框，人物在左边发愁；唱到「像样了」时切到整整齐齐的成品页面：暖黄插图、三张功能卡、绿色对勾，人物靠回椅背，金色星星贴纸弹出来。",
+      "keys": ["这一次", "像样了"]
+    },
+    {
+      "line": 5,
+      "says": "把做好的东西推上云端。",
+      "see": "先是一个安静的大特写：手指悬在发光的回车键上；下一拍画面猛地甩到云层，项目卡片从书桌被一把推出去，拖着金色光点穿过屋顶冲进纸片云朵，大字歌词占满画面中央。",
+      "keys": ["推", "云端"]
+    },
+    {
+      "line": 6,
+      "says": "把网址发给朋友，让他也看看。",
+      "see": "聊天气泡里逐字打出这句话，下面一条巨大的地址栏敲出 first-submit.page；唱到「发给你看」时，地址卡折成纸飞机从左边我的亮窗弹射出去，越过整排夜窗飞向右边你的暗窗；切到你的窗，窗灯亮起，朋友在窗里竖起大拇指，一颗纸心弹出来。",
+      "keys": ["一个网址", "发给你看"]
+    },
+    {
+      "line": 7,
+      "says": "就算明天把它改坏了也没关系。",
+      "see": "桌上的纸页日历从「今天」翻到「明天」，窗外的纸太阳升起；唱到「改坏」时画面一抖，写着 v1 的卡片裂开红色裂纹、盖上红叉，人物抱头皱眉。",
+      "keys": ["明天", "改坏"]
+    },
+    {
+      "line": 8,
+      "says": "我也可以随时回到今天保存的这一版。",
+      "see": "一个逆时针旋转的大倒带箭头把裂纹和红叉一圈圈收回去，v6 到 v2 的卡片飞快倒着掠过；写着「今天 · v1」的卡片落到正中，金色圆环一点点合拢；唱到「版」时金色光爆开，纸屑飞散，干净的页面重新亮起，人物举起双手，窗外天亮。",
+      "keys": ["也能回到", "今天这一版"]
+    }
+  ],
+  "look": { "bg": "#0b1220", "accent": "#ffd166", "vignette": 0.34, "grain": 0.025 },
+  "arc": [
+    ["start", 0.28], ["bar1", 0.32], ["bar3", 0.30], ["bar4", 0.34], ["bar5", 0.46], ["bar6", 0.55],
+    ["bar7", 0.60], ["bar8", 0.68], ["bar9", 0.38], ["bar10", 0.98], ["bar11", 0.98], ["bar12.3", 0.84],
+    ["bar14", 0.62], ["bar16", 0.50], ["line8@今天这一版", 0.68], ["line8@版", 0.96], ["bar19", 0.50], ["end", 0.30]
+  ],
+  "shots": [
+    { "at": 0, "scene": "intro", "in": "cut", "cam": { "from": { "zoom": 1.02 }, "to": { "zoom": 1.0 } }, "why": "开场半小节：深夜房间只有显示器亮着，咖啡杯已经在桌上等着第一句" },
+    { "at": "line1", "scene": "desk_night", "in": "cut", "cam": { "from": { "zoom": 1.0 }, "to": { "zoom": 1.055, "x": 26, "y": 8 } }, "why": "line1「桌上的咖啡早就凉了」：书桌中景，咖啡杯、冷掉的最后一缕蒸汽和右侧亮着的屏幕" },
+    { "at": "line1@凉", "scene": "desk_cold", "in": "cut", "cam": { "from": { "zoom": 1.0 }, "to": { "zoom": 1.09 } }, "why": "唱到「凉」：切到杯口特写，冷蓝圈扩开，最后一缕蒸汽冻成冰晶落下" },
+    { "at": "line2", "scene": "code_screen", "in": "push-left", "cam": { "from": { "zoom": 1.0 }, "to": { "zoom": 1.045 } }, "why": "line2「屏幕上一行行还亮着」：显示器亮起，代码行随着唱词一行行出现，人物在左边敲键盘" },
+    { "at": "line2@亮", "scene": "code_glow", "in": "flash", "cam": { "from": { "zoom": 1.0 }, "to": { "zoom": 1.065 } }, "why": "唱到「亮」：镜头推近屏幕，所有代码行一下全亮，绿光映在眼镜上" },
+    { "at": "line3", "scene": "edit_loop", "in": "cut", "cam": { "from": { "zoom": 1.04 }, "to": { "zoom": 1.0 } }, "why": "line3「改了又改」：编辑器那一行代码跟着两次「改」变样，diff 红绿条来回滚" },
+    { "at": "line3@存了一版", "scene": "save_version", "in": "smash", "cam": { "from": { "zoom": 1.04 }, "to": { "zoom": 1.0 } }, "why": "唱到「存了一版」：写着 v1 · 今天的纸片卡片砸进画面，唱到「版」时盖章定型" },
+    { "at": "line4", "scene": "preview_draft", "in": "cut", "cam": { "from": { "zoom": 1.0 }, "to": { "zoom": 1.06 } }, "why": "line4「这一次」：还是歪歪扭扭的草稿线框，人物在左边发愁，为下一拍的转变做反差" },
+    { "at": "line4@像样了", "scene": "preview_done", "in": "flash", "cam": { "from": { "zoom": 1.08 }, "to": { "zoom": 1.0 } }, "why": "唱到「像样了」：切到整齐的成品页面，星星贴纸在「了」字上弹出，人物靠回椅背" },
+    { "at": "bar9", "scene": "hand_hover", "in": "cut", "cam": { "from": { "zoom": 1.0 }, "to": { "zoom": 1.1 } }, "why": "进桥段前收住：安静的大特写，手指悬在回车键上，留一拍悬念给 bar10 的爆点" },
+    { "at": "bar10", "scene": "push_cloud", "in": "smash", "cam": { "from": { "zoom": 1.1, "y": 45 }, "to": { "zoom": 1.0, "y": 0 } }, "why": "line5「推上云端」+ bar10 音乐炸开：整张画面甩到云层，项目卡片被推离书桌冲进纸片云" },
+    { "at": "bar11", "scene": "cloud_link", "in": "smash", "cam": { "from": { "zoom": 1.05 }, "to": { "zoom": 1.0 } }, "why": "bar11 音乐再炸一次：云里立起巨大的地址栏，first-submit.page 敲完，上传条到 100%" },
+    { "at": "line6", "scene": "url_typed", "in": "cut", "cam": { "from": { "zoom": 1.0 }, "to": { "zoom": 1.045 } }, "why": "line6「一个网址」：回到夜城，中间的巨大地址栏随着唱词敲出网址，左边我的窗亮着" },
+    { "at": "line6@发给你看", "scene": "link_fly", "in": "smash", "cam": { "from": { "zoom": 1.04, "x": -40 }, "to": { "zoom": 1.0, "x": 40 } }, "why": "唱到「发给你看」：纸飞机带着网址从我的窗弹射出去，越过城市飞向你的窗" },
+    { "at": "line6@你", "scene": "you_see", "in": "fade", "cam": { "from": { "zoom": 1.05 }, "to": { "zoom": 1.0 } }, "why": "唱到「你」：切到你的窗，窗灯亮起，唱到「看」时朋友竖起大拇指、纸心弹出来" },
+    { "at": "line7", "scene": "tomorrow", "in": "push-up", "cam": { "from": { "zoom": 1.02 }, "to": { "zoom": 1.07 } }, "why": "line7「就算明天」：日历从今天翻到明天，纸太阳升起，干净的 v1 卡片还在旁边" },
+    { "at": "line7@改坏", "scene": "broken", "in": "glitch", "cam": { "from": { "zoom": 1.05 }, "to": { "zoom": 1.0 } }, "why": "唱到「改坏」：画面故障抖动，v1 卡片裂开红纹、盖上红叉，人物抱头" },
+    { "at": "line8", "scene": "rewind", "in": "push-left", "cam": { "from": { "zoom": 1.05, "x": 35 }, "to": { "zoom": 1.0, "x": -35 } }, "why": "line8「也能回到」：大倒带箭头逆时针转，裂纹往回缩，旧版本卡片倒着飞回去" },
+    { "at": "line8@今天这一版", "scene": "version_stack", "in": "fade", "cam": { "from": { "zoom": 1.02 }, "to": { "zoom": 1.065 } }, "why": "唱到「今天这一版」：v6 到 v2 掠过，写着今天 v1 的卡片停到正中，金色圆环慢慢合拢蓄力" },
+    { "at": "line8@版", "scene": "restore_big", "in": "smash", "cam": { "from": { "zoom": 1.08 }, "to": { "zoom": 1.0 } }, "why": "唱到「版」：金色圆环合拢炸开，裂痕碎成纸屑，干净页面亮起，人物举双手" },
+    { "at": "bar19", "scene": "title_dawn", "in": "fade", "cam": { "from": { "zoom": 1.0 }, "to": { "zoom": 1.065, "y": -12 } }, "why": "间奏收尾：窗外天亮，屏幕上是发布好的页面，片名《第一次提交》落定，和开场的深夜书桌首尾呼应" }
+  ],
+  "lyrics": {
+    "default": {
+      "mode": "pop", "size": "big", "pos": "lower", "font": "NotoSansSC-900",
+      "fill": "#f7efe0", "stroke": "#0a1220", "strokeW": 0.09, "exit": "fade", "exitDur": 0.2
+    },
+    "lines": {
+      "line1": { "mode": "karaoke", "size": 150, "pos": "upper", "fill": "#ffd9a0", "dim": "rgba(247,239,224,.26)", "stroke": "#0a1220" },
+      "line2": { "mode": "type", "size": 150, "pos": "lower", "fill": "#e6f4ff", "cursorColor": "#7ee787" },
+      "line3": { "mode": "slam", "size": 150, "pos": "lower", "fill": "#ffe3b3" },
+      "line4": { "mode": "big", "size": 150, "pos": "lower", "fill": "#ffedc4", "maxW": 1760 },
+      "line5": { "mode": "stack", "size": 150, "fill": "#ffe08a", "strokeW": 0.06, "exit": "fade", "exitDur": 0.26 },
+      "line6": {
+        "mode": "chat", "size": 150, "pos": [960, 182], "fill": "#12203a", "stroke": "#12203a", "strokeW": 0,
+        "boxFill": "#f7efe0", "boxStroke": "#ffb454", "boxStrokeW": 8, "cursorColor": "#ff8a4c", "exit": "up", "exitDur": 0.22
+      },
+      "line7": { "mode": "stamp", "size": 150, "pos": [960, 862], "fill": "#ff8666", "frameColor": "#ff8666", "stroke": "#0a1220", "exit": "fall", "exitDur": 0.32 },
+      "line8": { "mode": "big", "size": 150, "pos": "lower", "fill": "#ffe08a", "stroke": "#0a1220", "maxW": 1760, "shadow": "#050b16", "shadowOff": [0.04, 0.05], "exit": "fade", "exitDur": 0.2 }
+    }
+  },
+  "moments": [
+    {
+      "at": "bar10", "name": "推上云端", "big": true,
+      "fx": [
+        { "fx": "flash", "color": "#dff4ff", "amt": 0.55, "decay": 0.2 },
+        { "fx": "punch", "amt": 0.1, "decay": 0.4 },
+        { "fx": "shake", "amt": 14, "decay": 0.4 },
+        { "fx": "zoomblur", "amt": 0.1, "decay": 0.32 }
+      ],
+      "what": "从安静的书桌一刀切到云层：项目卡片被一把推离桌面、冲出屋顶，镜头跟着向上拉，星星和云层扑面而来"
+    },
+    {
+      "at": "bar11", "name": "云端链接", "big": true,
+      "fx": [
+        { "fx": "flash", "color": "#fff2d0", "amt": 0.6, "decay": 0.16 },
+        { "fx": "punch", "amt": 0.08, "decay": 0.35 },
+        { "fx": "ring", "color": "#ffd166", "decay": 0.55, "x": 960, "y": 500 },
+        { "fx": "shake", "amt": 10, "decay": 0.3 }
+      ],
+      "what": "云层分开，一条巨大的奶油色地址栏从云里立起来，网址逐字敲出，上传条冲到 100%，绿色链接图标弹出来"
+    },
+    {
+      "at": "line5@推", "name": "推一把",
+      "fx": [
+        { "fx": "ring", "color": "#ffd166", "decay": 0.45, "x": 520, "y": 760 },
+        { "fx": "punch", "amt": 0.03, "decay": 0.2 }
+      ]
+    },
+    {
+      "at": "line5@云端", "name": "入云",
+      "fx": [
+        { "fx": "ring", "color": "#9fdcff", "decay": 0.5, "x": 1440, "y": 330 },
+        { "fx": "flash", "color": "#cdeeff", "amt": 0.3, "decay": 0.18 }
+      ]
+    },
+    {
+      "at": "line6@发给你看", "name": "链接飞出去", "big": true,
+      "fx": [
+        { "fx": "flash", "color": "#fff2d0", "amt": 0.55, "decay": 0.15 },
+        { "fx": "punch", "amt": 0.08, "decay": 0.35 },
+        { "fx": "ring", "color": "#ffd166", "decay": 0.5, "x": 360, "y": 600 },
+        { "fx": "zoomblur", "amt": 0.08, "decay": 0.28 }
+      ],
+      "what": "地址卡片折成一架纸飞机从我的窗口弹射出去，拖着金色光点越过整排夜窗，冲向右边你的窗口"
+    },
+    {
+      "at": "line7@明天", "name": "翻到明天",
+      "fx": [
+        { "fx": "punch", "amt": 0.025, "decay": 0.25 }
+      ]
+    },
+    {
+      "at": "line8@版", "name": "回到今天这一版", "big": true,
+      "fx": [
+        { "fx": "flash", "color": "#ffe3a3", "amt": 0.7, "decay": 0.2 },
+        { "fx": "punch", "amt": 0.08, "decay": 0.4 },
+        { "fx": "ring", "color": "#ffd166", "decay": 0.7, "x": 960, "y": 480 },
+        { "fx": "shake", "amt": 8, "decay": 0.3 }
+      ],
+      "what": "写着「今天 v1」的卡片金色圆环合拢、啪地盖章展开，裂痕碎成纸屑飞散，干净的页面整页亮起暖金色，人物举起双手"
+    }
+  ],
+  "rules": [
+    { "on": "bar", "fx": "punch", "amt": 0.038, "decay": 0.28, "from": "bar1", "to": "bar9" },
+    { "on": "bar", "fx": "punch", "amt": 0.05, "decay": 0.3, "from": "bar9", "to": "bar19" },
+    { "on": "bar", "fx": "punch", "amt": 0.038, "decay": 0.34, "from": "bar19", "to": "end" },
+    { "on": "kick", "fx": "shake", "amt": 6, "decay": 0.16, "from": "bar10", "to": "bar13", "every": 2 }
+  ]
+}
