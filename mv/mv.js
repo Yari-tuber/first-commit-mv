@@ -295,11 +295,12 @@ const MODES = {
   big(L, st, t, c, lay) { if (t < c.t) return null; const on = clamp((t - c.t) / 0.1); return { sc: lerp(1.35, 1, ease.out3(on)), a: smooth(0, .5, on) }; },
   stack(L, st, t, c, lay, chs) {   // 正在唱的那个字占满画面，唱过的排到下方一行
     if (t < c.t) return null;
+    const u = (st.px || 150) / 150, bigPx = 560 * u;
     const cur = chs.filter(x => t >= x.t).length - 1, n = chs.length;
-    const rowPx = Math.min(110, 1500 / n), rowX = W / 2 - (n - 1) * rowPx * 0.55 + c.j * rowPx * 1.1;
-    if (c.j === cur) { const on = clamp((t - c.t) / 0.12); return { abs: [W / 2, H * 0.44], scPx: 560, sc: lerp(1.25, 1, ease.out3(on)), a: 1 }; }
+    const rowPx = Math.min(110 * u, 1500 * u / n), rowX = W / 2 - (n - 1) * rowPx * 0.55 + c.j * rowPx * 1.1;
+    if (c.j === cur) { const on = clamp((t - c.t) / 0.12); return { abs: [W / 2, H * 0.44], scPx: bigPx, sc: lerp(1.25, 1, ease.out3(on)), a: 1 }; }
     const k = ease.inOut3(clamp((t - chs[c.j + 1].t) / 0.16));
-    return { abs: [lerp(W / 2, rowX, k), lerp(H * 0.44, H * 0.86, k)], scPx: lerp(560, rowPx, k), sc: 1, a: 1 };
+    return { abs: [lerp(W / 2, rowX, k), lerp(H * 0.44, H * 0.86, k)], scPx: lerp(bigPx, rowPx, k), sc: 1, a: 1 };
   },
 };
 MODES.chat = MODES.type; MODES.bubble = MODES.pop;
@@ -307,7 +308,7 @@ MODES.chat = MODES.type; MODES.bubble = MODES.pop;
 function drawLine(ctx, L, st, t, camZoom) {
   const mode = MODES[st.mode]; if (!mode) throw new Error('没有这种歌词上屏方式：' + st.mode + '（' + Object.keys(MODES).join(' ') + ' scene none）');
   let px = st.px;
-  if (st.mode === 'big') { const l0 = layout(L.text, { ...st, maxW: 99999 }, 100); px = Math.min(260, 100 * (W * 0.86) / l0.w); }
+  if (st.mode === 'big') { const l0 = layout(L.text, { ...st, maxW: 99999 }, 100); px = Math.min(260, Math.max(st.px || 0, 100 * (W * 0.86) / l0.w)); }
   else if (st.mode !== 'stack' && st.mode !== 'scatter') {   // 一行太长就缩字号，别出画面（最多两行）
     const l1 = layout(L.text, { ...st, maxW: 99999 }, px), rows = l1.w > st.maxW ? 2 : 1, need = l1.w / rows * (rows === 2 ? 1.08 : 1);
     if (need > Math.min(st.maxW, W * 0.84)) px *= Math.min(st.maxW, W * 0.84) / need;
@@ -353,7 +354,7 @@ function drawLine(ctx, L, st, t, camZoom) {
     glyph(ctx, c.c, 0, 0, cpx, st2);
     ctx.restore();
     vis++; amax = Math.max(amax, s.a);
-    if (st.mode === 'stack' && s0.scPx === 560) logText(L.n, cpx * s.sc * camZoom, s.a, c.c);
+    if (st.mode === 'stack' && s0.scPx === 560 * ((st.px || 150) / 150)) logText(L.n, cpx * s.sc * camZoom, s.a, c.c);
   }
   // 打字机光标
   if ((st.mode === 'type' || st.mode === 'chat') && t >= L.t0 && ex < 1 && st.cursor !== false) {
