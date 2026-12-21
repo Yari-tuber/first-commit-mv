@@ -1,0 +1,45 @@
+# 密钥与凭据：不要上传到仓库
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+*.ppk
+*.asc
+*.gpg
+secrets/
+secrets.*
+secret.*
+credentials*
+*credential*
+password*
+*password*
+passwd*
+*.passwd
+token*
+*.token
+*.secret
+*.crt
+*.cer
+*.der
+# 云服务/CI 登录信息
+.aws/
+.azure/
+.gcloud/
+.netrc
+.npmrc
+.pypirc
+.docker/config.json
+.kube/config
+# 本地环境文件
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
